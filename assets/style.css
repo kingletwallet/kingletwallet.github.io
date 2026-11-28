@@ -1,3 +1,12 @@
+/* Poppins Black, SIL Open Font License 1.1 (assets/fonts/OFL.txt). Self-hosted, no Google Fonts. */
+@font-face {
+  font-family: "Poppins";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/PoppinsBlack.ttf?v=20261128") format("truetype");
+}
+
 :root {
   --bg: #050403;
   --surface: rgba(22, 18, 15, 0.66);
@@ -133,6 +142,10 @@ main { padding-top: var(--header); }
 }
 
 h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.08; margin: 0; }
+
+/* Large headings use Poppins Black with no tracking, as in the app and the App Store images. */
+h1, h2, .brand { font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-weight: 900; letter-spacing: 0; }
+h1, h2 { line-height: 1.15; }
 
 .hero .claim { font-size: clamp(36px, 4.6vw, 56px); font-weight: 800; margin: 0 0 22px; }
 

@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#050506">
 <link rel="icon" href="/assets/img/mark.svg?v=20261128" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=20261128">
-<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<link rel="stylesheet" href="/assets/style.css?v=20261205k">
 </head>
 <body>
 
@@ -26,12 +26,10 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/mark.svg?v=20261128" alt="" width="30" height="30">Kinglet</a>
     <nav class="nav" aria-label="Main">
-      <a class="hide-sm" href="/#how">How it works</a>
-      <a class="hide-sm" href="/#needs">What you need</a>
       <a href="/support/" aria-current="page">Support</a>
       <a href="/privacy/">Privacy</a>
     </nav>
-    <span class="pill pill-soon">Coming to the App Store</span>
+    <a class="pill pill-soon" href="/#app">Coming to the App Store</a>
   </div>
 </header>
 
@@ -67,6 +65,20 @@
       <p>Export the wallet from your signer as a QR code and scan it with Kinglet. Before you import, compare the fingerprint and the first address with what your signer shows.</p>
     </details>
 
+    <details id="split">
+      <summary>How do I split my XBT from my BTC?</summary>
+      <ol>
+        <li>Export your old wallet from your signer and import it in Kinglet.</li>
+        <li>On your signer, create a new wallet from a new seed. Export this new wallet from your signer and import it in Kinglet.</li>
+        <li>Open the new wallet in Kinglet, tap Receive and copy the address.</li>
+        <li>Open the old wallet in Kinglet, tap Send, paste the address and enter a small amount.</li>
+        <li>Sign with your old seed. Check that the signer shows "Unified sighash (0x21)". Scan the signed transaction back and send.</li>
+        <li>Wait for a confirmation and check that the amount shows up in the new wallet. Then copy the transaction ID from Kinglet and search for it in a bitcoin explorer, such as mempool.space or your own node. It should not be found there, and your old address there should still hold your BTC.</li>
+        <li>Send the rest the same way, this time with Send all turned on.</li>
+        <li>When it is confirmed, your old wallet keeps your BTC on the SHA256 chain. The new wallet holds your XBT.</li>
+      </ol>
+    </details>
+
     <details>
       <summary>Does Kinglet support multisig?</summary>
       <p>Not yet. For now, Kinglet supports single-signature wallets: P2PKH, P2SH-P2WPKH, P2WPKH and P2TR. You can add several wallets.</p>
@@ -77,15 +89,11 @@
       <p>At least one signature used the old <code>SIGHASH_ALL</code> (<code>0x01</code>) instead of <code>SIGHASH_UNIFIED</code> (<code>0x21</code>). It would be valid on the BLAKE2b chain, but the same transaction could be replayed on the SHA256 chain. Sign again and make sure your signer supports unified sighash. The review screen in Kinglet shows what your signer should display.</p>
     </details>
 
-    <details>
+    <details id="server">
       <summary>Which server should I use?</summary>
-      <p>Your own Electrum server running on a BLAKE2b node. For example:</p>
-      <ul>
-        <li><strong>StartOS:</strong> Knots BLAKE2b and Fulcrum BLAKE2b, installed by sideloading.</li>
-        <li><strong>Umbrel:</strong> the Knots app, plus Electrs (BLAKE2b) from a community app store, reached over Tor.</li>
-        <li><strong>Your own machine:</strong> Bitcoin Knots with BLAKE2b (29.4.1 or later, not pruned) and Fulcrum BLAKE2b.</li>
-      </ul>
-      <p>Kinglet needs a secure connection (ssl://) or a .onion address over Tor with a Tor app such as Orbot. It remembers the server's certificate and stops if it ever changes, and it checks that the server follows the BLAKE2b chain. The community keeps a list of <a href="https://github.com/bitcoin-blake/awesome-bitcoin-blake#node-packaging" target="_blank" rel="noopener">node packages</a>.</p>
+      <p>Your own Electrum server, such as Fulcrum or electrs, on a BLAKE2b node running Bitcoin Knots 29.5.1 or later. How you set it up depends on your node. The community keeps a list of <a href="https://github.com/bitcoin-blake/awesome-bitcoin-blake#node-packaging" target="_blank" rel="noopener">node packages</a> for StartOS, Umbrel and Docker, with links to their own instructions.</p>
+      <p>Kinglet needs a secure connection (ssl://) or a .onion address over Tor with a Tor app such as Orbot. It remembers the server's certificate and stops if it ever changes, and it checks that the server follows the BLAKE2b chain.</p>
+      <p>If Kinglet cannot connect to your server, <a href="mailto:support@kingletwallet.com">write to us</a>.</p>
     </details>
 
     <details>
@@ -109,6 +117,16 @@
     </details>
   </div>
 </main>
+
+<script>
+  // Open the question that a link like /support/#split points to.
+  function openFromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+</script>
 
 <footer class="site-footer">
   <div class="wrap">
